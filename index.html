@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>港證快相 HK ID Photo Snap v1.0.1</title>
+<meta name="description" content="香港證件相本機製作：護照、回鄉證、學生相、履歷相，唔上傳相片。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b6e63'/%3E%3Ccircle cx='50' cy='38' r='17' fill='white'/%3E%3Cpath d='M18 86c6-20 18-28 32-28s26 8 32 28z' fill='%23ffb35c'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f8f7;--card:#fff;--ink:#17312d;--muted:#5a716c;--teal:#0b6e63;--teal2:#09574e;--orange:#e87c2a;--line:#d7e5e1;--soft:#e8f3f0;--warn:#fff4e0;--bad:#b3261e;--fs:17px;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:var(--fs);line-height:1.65}
+body.font-s{--fs:15px}body.font-l{--fs:20px}
+body.contrast{--bg:#fff;--card:#fff;--ink:#000;--muted:#222;--teal:#004d43;--orange:#9a4a00;--line:#555;--soft:#eee}
+body.reduce-motion *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px 64px}
+header{padding:28px 0 8px}.brand{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{width:64px;height:64px;border-radius:16px;background:var(--teal);display:grid;place-items:center;flex:none}
+h1{font-size:2rem;margin:0;line-height:1.25}.tag{color:var(--muted);margin:4px 0 0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0;align-items:center}
+button,select,input{font:inherit}button{cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 18px;min-height:48px;transition:.15s}
+button:hover{border-color:var(--teal)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}button.primary:hover{background:var(--teal2)}
+button.accent{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+button:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=number],input[type=text]{padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:22px 0;box-shadow:0 2px 10px rgba(10,60,52,.05)}
+.step{display:flex;gap:14px;align-items:center;margin:0 0 6px}.stepnum{width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:grid;place-items:center;flex:none;font-size:1.15rem}
+h2{font-size:1.45rem;margin:0}.hint{color:var(--muted);margin:6px 0 18px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.spec{text-align:left;padding:18px;border-radius:16px;line-height:1.5}.spec b{font-size:1.12rem;display:block}.spec span{color:var(--muted);font-size:.92rem;display:block}
+.spec[aria-pressed="true"] span{color:#dff2ee}
+.note{background:var(--warn);border:1px solid #f0cf9a;border-radius:14px;padding:14px 18px;margin:16px 0}
+.privacy{background:var(--soft);border-radius:14px;padding:14px 18px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.drop{border:3px dashed var(--line);border-radius:16px;padding:34px 18px;text-align:center;color:var(--muted)}
+.drop.over{border-color:var(--orange);background:var(--warn)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+label.ctl{display:block;margin:16px 0}label.ctl>span{display:flex;justify-content:space-between;font-weight:600;margin-bottom:4px}
+input[type=range]{width:100%;height:36px;accent-color:var(--teal)}
+.stage{text-align:center}.stage canvas{max-width:min(100%,420px);height:auto;border:2px solid var(--line);border-radius:12px;background:#fff;touch-action:none}
+video{max-width:100%;border-radius:14px;display:none}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}legend{font-weight:700;padding:0 8px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{width:52px;height:52px;border-radius:12px;padding:0}.sw[aria-pressed="true"]{outline:3px solid var(--orange);outline-offset:2px}
+.checks li{margin:6px 0}.small{font-size:.9rem;color:var(--muted)}
+body.senior{--fs:21px}body.senior button{min-height:60px;padding:14px 24px}
+.adv{display:none}body.advanced .adv{display:block}body.advanced .adv-inline{display:inline-flex}
+table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.status{min-height:1.6em;font-weight:600}.err{color:var(--bad)}
+footer{color:var(--muted);text-align:center;padding:24px}
+.kbd{background:var(--soft);border-radius:6px;padding:1px 7px}
+@media(max-width:560px){.wrap{padding:16px 14px 48px}.card{padding:20px 16px}h1{font-size:1.6rem}}
+</style>
+<style id="overflow-guard">
+/* 移動端溢出防護（2026-12-19 統一標準）：唔畀任何元素撐闊頁面 */
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+img,video{height:auto}
+pre{max-width:100%;overflow-x:auto}
+table{max-width:100%}
+input,select,textarea{max-width:100%}
+input[type="file"]{width:100%}
+label{max-width:100%}
+.modalbox,.dialog,[role="dialog"]{max-width:calc(100vw - 24px)}
+.bottom-nav,.bottomnav,.tabbar{padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:768px){
+  input,select,textarea{font-size:max(16px,1em) !important} /* 防 iOS 聚焦自動放大 */
+  header,.topbar,.headtools{flex-wrap:wrap}
+  .table-wrap,.table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="#fff"/><path d="M18 86c6-20 18-28 32-28s26 8 32 28z" fill="#ffb35c"/></svg></div>
+    <div><h1 data-i18n="title">港證快相</h1><p class="tag" data-i18n="tagline">香港證件相，喺自己部機整，唔使上傳相片。</p></div>
+  </div>
+  <div class="toolbar" role="group" aria-label="settings">
+    <label><span data-i18n="lang">語言</span>
+      <select id="langSel" aria-label="Language"><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="en">English</option></select></label>
+    <button id="modeBtn" aria-pressed="false" data-i18n="advMode">進階模式</button>
+    <label><span data-i18n="fontSize">字體</span>
+      <select id="fontSel"><option value="s" data-i18n="fontS">小</option><option value="m" selected data-i18n="fontM">中</option><option value="l" data-i18n="fontL">大</option></select></label>
+    <button id="contrastBtn" aria-pressed="false" data-i18n="contrast">高對比</button>
+    <button id="motionBtn" aria-pressed="false" data-i18n="reduceMotion">減少動畫</button>
+    <label><span data-i18n="audience">使用者</span>
+      <select id="audSel"><option value="adult" data-i18n="audAdult">成年人</option><option value="senior" data-i18n="audSenior">長者</option><option value="sen" data-i18n="audSen">SEN 專注</option><option value="child" data-i18n="audChild">小朋友（家長陪同）</option></select></label>
+  </div>
+  <div class="privacy" role="note">🔒 <span data-i18n="privacy">私隱：相片只喺你部裝置嘅瀏覽器處理，唔上傳、唔儲存相片。關閉分頁即消失，亦可撳「一鍵清除」。</span>
+    <button id="clearBtn" data-i18n="clearAll">一鍵清除</button></div>
+  <div class="note" role="note">⚠️ <span data-i18n="noGuarantee">本工具按公開規格裁切，唔保證任何部門受理或過審；最終以有關部門／機構審批為準，申請前請再查官方要求。</span></div>
+</header>
+
+<main>
+<section class="card" aria-labelledby="s1">
+  <div class="step"><span class="stepnum">1</span><h2 id="s1" data-i18n="step1">揀用途</h2></div>
+  <p class="hint" data-i18n="step1hint">撳一張大卡。尺寸同像素已標來源，查證日期 2026-12-19。</p>
+  <div class="specs" id="specCards" role="group" aria-label="specs"></div>
+  <div id="specDetail" class="note" aria-live="polite"></div>
+  <div class="adv">
+    <fieldset><legend data-i18n="customSpec">自訂規格（進階）</legend>
+      <div class="row">
+        <label><span data-i18n="widthMm">闊 mm</span> <input type="number" id="custW" value="35" min="10" max="100" step="0.5"></label>
+        <label><span data-i18n="heightMm">高 mm</span> <input type="number" id="custH" value="45" min="10" max="120" step="0.5"></label>
+        <label>DPI <input type="number" id="custDpi" value="300" min="72" max="600" step="1"></label>
+        <button id="custApply" data-i18n="applyCustom">套用自訂</button>
+      </div>
+      <div class="row"><input type="text" id="tplName" data-i18n-ph="tplNamePh" placeholder="範本名稱（例如：學校學生相）">
+        <button id="tplSave" data-i18n="tplSave">儲存範本</button>
+        <select id="tplSel" aria-label="templates"></select>
+        <button id="tplLoad" data-i18n="tplLoad">套用範本</button>
+        <button id="tplDel" data-i18n="tplDel">刪除範本</button></div>
+      <p class="small" data-i18n="tplNote">歷史範本只存規格同設定喺本機，唔存相片。</p>
+    </fieldset>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="s2">
+  <div class="step"><span class="stepnum">2</span><h2 id="s2" data-i18n="step2">影相／揀相</h2></div>
+  <p class="hint" data-i18n="step2hint">正面望鏡頭、除帽、頭髮唔遮眉眼、背景盡量 plain 白牆、光線均勻唔好有陰影。</p>
+  <div class="grid2">
+    <div>
+      <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="upload">
+        <p style="font-size:2.2rem;margin:0" aria-hidden="true">🖼️</p>
+        <p data-i18n="dropText">將相片拖入嚟，或者撳下面掣揀相</p>
+        <div class="row" style="justify-content:center">
+          <button class="primary" id="pickBtn" data-i18n="pickPhoto">揀相片</button>
+          <button id="camBtn" data-i18n="useCamera">用鏡頭影相</button>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </div>
+      <video id="camVideo" playsinline aria-label="camera"></video>
+      <div class="row"><button id="snapBtn" class="accent" hidden data-i18n="snap">影低呢張</button>
+      <button id="camStopBtn" hidden data-i18n="stopCam">關閉鏡頭</button></div>
+      <p class="status" id="photoStatus" aria-live="polite"></p>
+      <fieldset><legend data-i18n="checklist">交相前檢查清單</legend>
+        <ul class="checks">
+          <li data-i18n="chk1">完整正面、面容清晰、自然表情、雙眼睜開望鏡頭</li>
+          <li data-i18n="chk2">頭髮唔遮眼同眉毛；眼鏡唔反光、鏡框唔遮眼</li>
+          <li data-i18n="chk3">唔戴帽飾（宗教／醫療需要除外，查官方說明）</li>
+          <li data-i18n="chk4">背景 plain、無陰影無其他人；白底唔好著白衫</li>
+          <li data-i18n="chk5">頭頂至下顎落入輔助線範圍，頭頂留適當空位</li>
+        </ul>
+      </fieldset>
+    </div>
+    <div class="stage">
+      <canvas id="preview" width="472" height="591" aria-label="preview"></canvas>
+      <p class="small" data-i18n="dragHint">拖動相片移位；用下面滑桿縮放同旋轉。橙色線＝頭頂／下顎輔助線，虛線圓＝頭部參考。</p>
+      <label class="ctl"><span><span data-i18n="zoom">縮放</span><output id="zoomOut">100%</output></span>
+        <input type="range" id="zoom" min="40" max="300" value="100" aria-label="zoom"></label>
+      <label class="ctl"><span><span data-i18n="rotate">旋轉（度）</span><output id="rotOut">0°</output></span>
+        <input type="range" id="rotate" min="-20" max="20" value="0" step="0.5" aria-label="rotate"></label>
+      <div class="row" style="justify-content:center">
+        <button id="rotL" data-i18n="rotL">↺ 轉 90°</button><button id="rotR" data-i18n="rotR">↻ 轉 90°</button>
+        <button id="resetCrop" data-i18n="resetCrop">重設裁切</button>
+        <label><input type="checkbox" id="guides" checked> <span data-i18n="showGuides">顯示輔助線</span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="s3">
+  <div class="step"><span class="stepnum">3</span><h2 id="s3" data-i18n="step3">調校同下載</h2></div>
+  <p class="hint" data-i18n="step3hint">分清「網上申請數碼版」同「沖印版」：像素同檔案要求唔同，唔好撈亂。</p>
+  <div class="grid2">
+    <div>
+      <fieldset><legend data-i18n="bgTitle">背景換色（簡單去背）</legend>
+        <div class="swatches" role="group" aria-label="background">
+          <button class="sw" data-bg="none" aria-pressed="true" title="none" style="background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px"></button>
+          <button class="sw" data-bg="#ffffff" aria-pressed="false" title="white" style="background:#fff"></button>
+          <button class="sw" data-bg="#438edb" aria-pressed="false" title="blue" style="background:#438edb"></button>
+          <button class="sw" data-bg="#c9ced6" aria-pressed="false" title="grey" style="background:#c9ced6"></button>
+        </div>
+        <p class="small" id="bgLabel"></p>
+        <label class="ctl"><span><span data-i18n="tolerance">容差（越大去得越多）</span><output id="tolOut">42</output></span>
+          <input type="range" id="tolerance" min="8" max="120" value="42" aria-label="tolerance"></label>
+        <div class="row">
+          <button id="brushErase" aria-pressed="false" data-i18n="brushErase">🖌 手動塗走背景</button>
+          <button id="brushRestore" aria-pressed="false" data-i18n="brushRestore">還原筆</button>
+          <button id="brushClear" data-i18n="brushClear">清除塗抹</button>
+        </div>
+        <label class="ctl"><span><span data-i18n="brushSize">筆粗</span><output id="brushOut">36</output></span>
+          <input type="range" id="brushSize" min="8" max="90" value="36" aria-label="brush size"></label>
+        <p class="small" data-i18n="bgLimit">限制：呢個係按背景顏色嘅簡單去背，唔係 AI 去背。背景花、頭髮邊、衫同背景同色時會出錯邊；證件相最好用 plain 白牆重影，換色後要放大檢查邊緣，唔好修飾到唔似本人。</p>
+      </fieldset>
+      <label class="ctl"><span><span data-i18n="brightness">亮度</span><output id="briOut">100%</output></span>
+        <input type="range" id="brightness" min="70" max="130" value="100" aria-label="brightness"></label>
+      <label class="ctl"><span><span data-i18n="contrastAdj">對比</span><output id="conOut">100%</output></span>
+        <input type="range" id="contrast" min="70" max="130" value="100" aria-label="contrast"></label>
+    </div>
+    <div>
+      <div id="outputInfo" class="privacy" aria-live="polite"></div>
+      <h3 data-i18n="digitalTitle">網上申請數碼版</h3>
+      <div class="row"><button class="primary dl" id="dlDigitalJpg" data-i18n="dlDigitalJpg">下載數碼版 JPG</button>
+      <button class="dl" id="dlDigitalPng" data-i18n="dlDigitalPng">下載數碼版 PNG</button></div>
+      <h3 data-i18n="printTitle">沖印版（單張＋4R 排版）</h3>
+      <div class="row"><button class="dl" id="dlPrintJpg" data-i18n="dlPrintJpg">下載單張沖印 JPG</button>
+      <button class="dl" id="dlPrintPng" data-i18n="dlPrintPng">下載單張沖印 PNG</button></div>
+      <div class="row">
+        <label><span data-i18n="sheetCount">4R 張數</span> <select id="sheetCount"></select></label>
+        <label><input type="checkbox" id="cutLines" checked> <span data-i18n="cutLines">裁切線</span></label>
+      </div>
+      <div class="row"><button class="accent dl" id="dlSheetJpg" data-i18n="dlSheetJpg">下載 4R 排版 JPG</button>
+      <button class="dl" id="dlSheetPng" data-i18n="dlSheetPng">下載 4R 排版 PNG</button></div>
+      <p class="small" data-i18n="printNote">沖印提示：4R 即 4×6 吋（約 102×152mm），排版圖 1200×1800px（300dpi）。沖印時揀「實際大小／唔好縮放至填滿」，否則尺寸會唔準。</p>
+      <div class="adv">
+        <fieldset><legend data-i18n="batchTitle">批量尺寸（進階）</legend>
+          <div id="batchList" class="row"></div>
+          <button id="batchDl" data-i18n="batchDl">逐個下載所選尺寸數碼版 JPG</button>
+          <p class="small" data-i18n="batchNote">瀏覽器可能會問准許下載多個檔案；每個尺寸用返同一張相重新裁切。</p>
+        </fieldset>
+      </div>
+      <p class="status" id="dlStatus" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2 data-i18n="specTableTitle">規格來源表（查證日期 2026-12-19）</h2>
+  <div style="overflow-x:auto"><table id="specTable"></table></div>
+  <p class="small" data-i18n="sourceNote">官方要求可能更改，申請前請到入境事務處／香港中旅社證件服務／所屬學校或機構再確認。學生相、履歷相無統一官方規格，下表係香港常見尺寸，以學校／僱主要求為準。</p>
+</section>
+</main>
+<footer><span data-i18n="footer">港證快相 v1.0.1 · 本機處理 · 離線可用（單檔）</span></footer>
+</div>
+<script id="core">
+"use strict";
+/* Pure logic (also extracted by tests). Specs checked 2026-12-19. */
+const SPECS=[
+ {id:"passport",wMm:40,hMm:50,headMin:32,headMax:36,bg:"#ffffff",digital:{w:1200,h:1600,fmt:"JPEG",maxKB:5120},
+  name:{"zh-Hant":"特區護照","zh-Hans":"特区护照",en:"HKSAR Passport"},
+  sub:{"zh-Hant":"40×50mm · 白底 · 頭 32–36mm","zh-Hans":"40×50mm · 白底 · 头 32–36mm",en:"40×50mm · white · head 32–36mm"},
+  detail:{"zh-Hant":"紙本 40×50mm、白底、下顎至頭頂 32–36mm。網上／App 申請數碼相：JPEG、5MB 或以下；數碼相機最少 1200×1600px（3:4，同紙本 4:5 比例唔同，所以數碼版會重新裁切）；掃描紙相要用 600dpi。成功上載唔等於通過審核。來源：入境事務處《香港特別行政區旅行證件的照片規格》，查證 2026-12-19。",
+          "zh-Hans":"纸本 40×50mm、白底、下颚至头顶 32–36mm。网上／App 申请数码相：JPEG、5MB 或以下；数码相机最少 1200×1600px（3:4，与纸本 4:5 比例不同，数码版会重新裁切）；扫描纸相用 600dpi。成功上载不等于通过审核。来源：入境事务处《香港特别行政区旅行证件的照片规格》，查证 2026-12-19。",
+          en:"Print 40×50mm, white background, chin-to-crown 32–36mm. Online/app digital: JPEG, ≤5MB; camera image at least 1200×1600px (3:4, differs from 4:5 print, so digital is re-cropped); scanned print at 600dpi. Upload success ≠ approval. Source: Immigration Department photograph requirements, checked 2026-12-19."}},
+ {id:"idcard",wMm:40,hMm:50,headMin:32,headMax:36,bg:"#ffffff",digital:null,
+  name:{"zh-Hant":"香港身份證","zh-Hans":"香港身份证",en:"HK Identity Card"},
+  sub:{"zh-Hant":"一般登記處現場拍 · 毋須帶相","zh-Hans":"一般登记处现场拍 · 无需带相",en:"Usually photographed on site"},
+  detail:{"zh-Hant":"重要：喺香港申請／補領身份證，一般喺登記處現場拍照，毋須自己帶相，呢個預設只供例外情況參考：身高不超過 90cm 兒童交一張 50×40mm（高×闊）正面近照；部分海外申請交兩張 29×35mm（闊×高）淺色背景近照（進階自訂可入 29×35）。來源：入境事務處《登記及補領身份證》，查證 2026-12-19。",
+          "zh-Hans":"重要：在香港申请／补领身份证，一般在登记处现场拍照，无需自己带相，此预设只供例外情况参考：身高不超过 90cm 儿童交一张 50×40mm（高×宽）正面近照；部分海外申请交两张 29×35mm（宽×高）浅色背景近照（进阶自订可入 29×35）。来源：入境事务处《登记及补领身份证》，查证 2026-12-19。",
+          en:"Important: HKID applications in Hong Kong are normally photographed at the registration office — you do not bring a photo. This preset is only for exceptions: children ≤90cm tall submit one 50×40mm (H×W) photo; some overseas applications submit two 29×35mm (W×H) light-background photos (use custom size). Source: Immigration Department, checked 2026-12-19."}},
+ {id:"home",wMm:33,hMm:48,headMin:28,headMax:33,bg:"#ffffff",digital:{w:354,h:472,fmt:"JPEG",minKB:20,maxKB:80},
+  name:{"zh-Hant":"回鄉證","zh-Hans":"回乡证",en:"Home Return Permit"},
+  sub:{"zh-Hant":"33×48mm · 白底 · 要檢測回執","zh-Hans":"33×48mm · 白底 · 要检测回执",en:"33×48mm · white · receipt required"},
+  detail:{"zh-Hant":"紙本 33×48mm（中旅社寫 48×33）、純白底、頭高約 28–33mm、露出雙耳、唔好著白衫。數碼檔：JPEG、24-bit RGB、300dpi、354×472px、20–80KB。必須附合格檢測回執——本工具唔能夠出回執，要經中旅社證件服務中心快相或合資格照相服務上傳檢測。來源：香港中旅社證件服務《申領港澳居民來往內地通行證須知》，查證 2026-12-19。",
+          "zh-Hans":"纸本 33×48mm（中旅社写 48×33）、纯白底、头高约 28–33mm、露出双耳、不要穿白衫。数码档：JPEG、24-bit RGB、300dpi、354×472px、20–80KB。必须附合格检测回执——本工具不能出回执，要经中旅社证件服务中心快相或合资格照相服务上载检测。来源：香港中旅社证件服务，查证 2026-12-19。",
+          en:"Print 33×48mm, pure white, head approx. 28–33mm, both ears visible, avoid white tops. Digital: JPEG, 24-bit RGB, 300dpi, 354×472px, 20–80KB. A pass inspection receipt is mandatory — this tool cannot issue it; use a CTSHK centre photo booth or qualified photo service. Source: China Travel Service (HK), checked 2026-12-19."}},
+ {id:"student",wMm:38,hMm:51,headMin:28,headMax:36,bg:"#438edb",digital:null,
+  name:{"zh-Hant":"學生相","zh-Hans":"学生相",en:"Student Photo"},
+  sub:{"zh-Hant":"38×51mm 常見 · 藍／白底","zh-Hans":"38×51mm 常见 · 蓝／白底",en:"38×51mm common · blue/white"},
+  detail:{"zh-Hant":"學生相無統一官方規格：香港學校常見 38×51mm（約 1.5×2 吋），底色藍或白按學校要求；亦有學校用 40×50mm。交相前睇學校通告，尺寸唔同用進階自訂。查證 2026-12-19（常見尺寸，非官方保證）。",
+          "zh-Hans":"学生相无统一官方规格：香港学校常见 38×51mm（约 1.5×2 寸），底色蓝或白按学校要求；亦有学校用 40×50mm。交相前看学校通告，尺寸不同用进阶自订。查证 2026-12-19（常见尺寸，非官方保证）。",
+          en:"No single official student-photo spec: Hong Kong schools commonly use 38×51mm (~1.5×2in), blue or white per school; some use 40×50mm. Check the school notice; use custom size if needed. Checked 2026-12-19 (common size, not an official guarantee)."}},
+ {id:"resume",wMm:38,hMm:51,headMin:26,headMax:34,bg:"#ffffff",digital:null,
+  name:{"zh-Hant":"履歷／見工相","zh-Hans":"履历／见工相",en:"Résumé Photo"},
+  sub:{"zh-Hant":"38×51mm 常見 · 白／藍底","zh-Hans":"38×51mm 常见 · 白／蓝底",en:"38×51mm common · white/blue"},
+  detail:{"zh-Hant":"履歷相無統一官方規格：香港常見 38×51mm（約 1.5×2 吋），白底或藍底、著整齊衫。僱主有指定尺寸／像素時以僱主要求為準，可用進階自訂。查證 2026-12-19（常見尺寸，非官方保證）。",
+          "zh-Hans":"履历相无统一官方规格：香港常见 38×51mm（约 1.5×2 寸），白底或蓝底、穿整齐衫。雇主有指定尺寸／像素时以雇主要求为准，可用进阶自订。查证 2026-12-19（常见尺寸，非官方保证）。",
+          en:"No single official résumé-photo spec: 38×51mm (~1.5×2in) is common in Hong Kong, white or blue background, neat clothing. Follow the employer's stated size/pixels if any; use custom size. Checked 2026-12-19 (common size, not an official guarantee)."}},
+];
+function mmToPx(mm,dpi){return Math.round(mm/25.4*(dpi||300));}
+function printPx(spec,dpi){return{w:mmToPx(spec.wMm,dpi||spec.dpi||300),h:mmToPx(spec.hMm,dpi||spec.dpi||300)};}
+function digitalPx(spec){if(spec.digital)return{w:spec.digital.w,h:spec.digital.h};return printPx(spec);}
+/* 4R = 4x6in. Layout with margin/gap in mm at given dpi. */
+function layout4R(spec,count,dpi){
+  dpi=dpi||300;const sheetW=mmToPx(101.6,dpi),sheetH=mmToPx(152.4,dpi);
+  const pw=mmToPx(spec.wMm,dpi),ph=mmToPx(spec.hMm,dpi);
+  const margin=mmToPx(4,dpi),gap=mmToPx(3,dpi);
+  const cols=Math.max(1,Math.floor((sheetW-2*margin+gap)/(pw+gap)));
+  const rows=Math.max(1,Math.floor((sheetH-2*margin+gap)/(ph+gap)));
+  const max=cols*rows;const n=Math.max(1,Math.min(count||max,max));
+  const totalW=cols*pw+(cols-1)*gap,totalH=rows*ph+(rows-1)*gap;
+  const x0=Math.round((sheetW-totalW)/2),y0=Math.round((sheetH-totalH)/2);
+  const cells=[];for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols);
+    cells.push({x:x0+c*(pw+gap),y:y0+r*(ph+gap),w:pw,h:ph});}
+  return{sheetW,sheetH,pw,ph,cols,rows,max,cells};
+}
+/* Cover-fit crop math: scale so image covers target, centre + offsets (fractions of target). */
+function cropTransform(imgW,imgH,tW,tH,zoom,offX,offY,rotDeg){
+  const base=Math.max(tW/imgW,tH/imgH);const scale=base*(zoom||1);
+  return{scale,dw:imgW*scale,dh:imgH*scale,
+    cx:tW/2+(offX||0)*tW,cy:tH/2+(offY||0)*tH,rot:(rotDeg||0)*Math.PI/180};
+}
+function headGuide(spec){ /* fractions of height: headroom so head centred-ish */
+  const mid=(spec.headMin+spec.headMax)/2;const topMm=Math.max(2,(spec.hMm-mid)*0.32);
+  return{top:topMm/spec.hMm,chin:(topMm+mid)/spec.hMm,headFrac:mid/spec.hMm};}
+function colorDist(a,b){const dr=a[0]-b[0],dg=a[1]-b[1],db=a[2]-b[2];return Math.sqrt(dr*dr+dg*dg+db*db);}
+const I18N={
+"zh-Hant":{title:"港證快相",tagline:"香港證件相，喺自己部機整，唔使上傳相片。",lang:"語言",advMode:"進階模式",genMode:"一般模式",fontSize:"字體",fontS:"小",fontM:"中",fontL:"大",contrast:"高對比",reduceMotion:"減少動畫",audience:"使用者",audAdult:"成年人",audSenior:"長者",audSen:"SEN 專注",audChild:"小朋友（家長陪同）",
+privacy:"私隱：相片只喺你部裝置嘅瀏覽器處理，唔上傳、唔儲存相片。關閉分頁即消失，亦可撳「一鍵清除」。",clearAll:"一鍵清除",noGuarantee:"本工具按公開規格裁切，唔保證任何部門受理或過審；最終以有關部門／機構審批為準，申請前請再查官方要求。",
+step1:"揀用途",step1hint:"撳一張大卡。尺寸同像素已標來源，查證日期 2026-12-19。",customSpec:"自訂規格（進階）",widthMm:"闊 mm",heightMm:"高 mm",applyCustom:"套用自訂",tplNamePh:"範本名稱（例如：學校學生相）",tplSave:"儲存範本",tplLoad:"套用範本",tplDel:"刪除範本",tplNote:"歷史範本只存規格同設定喺本機，唔存相片。",
+step2:"影相／揀相",step2hint:"正面望鏡頭、除帽、頭髮唔遮眉眼、背景盡量 plain 白牆、光線均勻唔好有陰影。",dropText:"將相片拖入嚟，或者撳下面掣揀相",pickPhoto:"揀相片",useCamera:"用鏡頭影相",snap:"影低呢張",stopCam:"關閉鏡頭",checklist:"交相前檢查清單",
+chk1:"完整正面、面容清晰、自然表情、雙眼睜開望鏡頭",chk2:"頭髮唔遮眼同眉毛；眼鏡唔反光、鏡框唔遮眼",chk3:"唔戴帽飾（宗教／醫療需要除外，查官方說明）",chk4:"背景 plain、無陰影無其他人；白底唔好著白衫",chk5:"頭頂至下顎落入輔助線範圍，頭頂留適當空位",
+dragHint:"拖動相片移位；用下面滑桿縮放同旋轉。橙色線＝頭頂／下顎輔助線，虛線圓＝頭部參考。",zoom:"縮放",rotate:"旋轉（度）",rotL:"↺ 轉 90°",rotR:"↻ 轉 90°",resetCrop:"重設裁切",showGuides:"顯示輔助線",
+step3:"調校同下載",step3hint:"分清「網上申請數碼版」同「沖印版」：像素同檔案要求唔同，唔好撈亂。",bgTitle:"背景換色（簡單去背）",tolerance:"容差（越大去得越多）",brushErase:"🖌 手動塗走背景",brushRestore:"還原筆",brushClear:"清除塗抹",brushSize:"筆粗",
+bgLimit:"限制：呢個係按背景顏色嘅簡單去背，唔係 AI 去背。背景花、頭髮邊、衫同背景同色時會出錯邊；證件相最好用 plain 白牆重影，換色後要放大檢查邊緣，唔好修飾到唔似本人。",brightness:"亮度",contrastAdj:"對比",
+digitalTitle:"網上申請數碼版",dlDigitalJpg:"下載數碼版 JPG",dlDigitalPng:"下載數碼版 PNG",printTitle:"沖印版（單張＋4R 排版）",dlPrintJpg:"下載單張沖印 JPG",dlPrintPng:"下載單張沖印 PNG",sheetCount:"4R 張數",cutLines:"裁切線",dlSheetJpg:"下載 4R 排版 JPG",dlSheetPng:"下載 4R 排版 PNG",
+printNote:"沖印提示：4R 即 4×6 吋（約 102×152mm），排版圖 1200×1800px（300dpi）。沖印時揀「實際大小／唔好縮放至填滿」，否則尺寸會唔準。",batchTitle:"批量尺寸（進階）",batchDl:"逐個下載所選尺寸數碼版 JPG",batchNote:"瀏覽器可能會問准許下載多個檔案；每個尺寸用返同一張相重新裁切。",
+specTableTitle:"規格來源表（查證日期 2026-12-19）",sourceNote:"官方要求可能更改，申請前請到入境事務處／香港中旅社證件服務／所屬學校或機構再確認。學生相、履歷相無統一官方規格，下表係香港常見尺寸，以學校／僱主要求為準。",footer:"港證快相 v1.0.1 · 本機處理 · 離線可用（單檔）",
+bgNone:"唔換背景（保留原背景）",bgWhite:"白底",bgBlue:"藍底",bgGrey:"灰底",needPhoto:"請先揀相或影相。",photoLoaded:"相片已載入（只喺本機）。原圖",camFail:"開唔到鏡頭（可能未准許權限或裝置唔支援），請改用揀相片。",cleared:"已清除相片同設定。",downloaded:"已下載",customName:"自訂規格",tplSaved:"範本已儲存（只存設定）。",tplNone:"未有範本",outputInfo:"輸出資料",printPxT:"沖印單張",digitalPxT:"數碼版",sheetT:"4R 排版最多",perSheet:"張／版",fileCheck:"檔案檢查",tooSmall:"原圖可能唔夠像素，放大會矇，建議用更高像素原圖。",brushOn:"塗抹模式：喺預覽圖上拖動。",thUse:"用途",thPrint:"紙本",thHead:"頭高",thDigital:"數碼版",thSource:"來源"},
+"zh-Hans":{title:"港证快相",tagline:"香港证件相，在自己部机整，不用上载相片。",lang:"语言",advMode:"进阶模式",genMode:"一般模式",fontSize:"字体",fontS:"小",fontM:"中",fontL:"大",contrast:"高对比",reduceMotion:"减少动画",audience:"使用者",audAdult:"成年人",audSenior:"长者",audSen:"SEN 专注",audChild:"小朋友（家长陪同）",
+privacy:"私隐：相片只在你部装置的浏览器处理，不上载、不储存相片。关闭分页即消失，亦可按「一键清除」。",clearAll:"一键清除",noGuarantee:"本工具按公开规格裁切，不保证任何部门受理或过审；最终以有关部门／机构审批为准，申请前请再查官方要求。",
+step1:"选用途",step1hint:"按一张大卡。尺寸同像素已标来源，查证日期 2026-12-19。",customSpec:"自订规格（进阶）",widthMm:"宽 mm",heightMm:"高 mm",applyCustom:"套用自订",tplNamePh:"范本名称（例如：学校学生相）",tplSave:"储存范本",tplLoad:"套用范本",tplDel:"删除范本",tplNote:"历史范本只存规格同设定在本机，不存相片。",
+step2:"影相／选相",step2hint:"正面望镜头、除帽、头发不遮眉眼、背景尽量 plain 白墙、光线均匀不要有阴影。",dropText:"将相片拖进来，或者按下面按钮选相",pickPhoto:"选相片",useCamera:"用镜头影相",snap:"拍下这张",stopCam:"关闭镜头",checklist:"交相前检查清单",
+chk1:"完整正面、面容清晰、自然表情、双眼睁开望镜头",chk2:"头发不遮眼同眉毛；眼镜不反光、镜框不遮眼",chk3:"不戴帽饰（宗教／医疗需要除外，查官方说明）",chk4:"背景 plain、无阴影无其他人；白底不要穿白衫",chk5:"头顶至下颚落入辅助线范围，头顶留适当空位",
+dragHint:"拖动相片移位；用下面滑杆缩放同旋转。橙色线＝头顶／下颚辅助线，虚线圆＝头部参考。",zoom:"缩放",rotate:"旋转（度）",rotL:"↺ 转 90°",rotR:"↻ 转 90°",resetCrop:"重设裁切",showGuides:"显示辅助线",
+step3:"调校同下载",step3hint:"分清「网上申请数码版」同「冲印版」：像素同档案要求不同，不要混淆。",bgTitle:"背景换色（简单去背）",tolerance:"容差（越大去得越多）",brushErase:"🖌 手动涂走背景",brushRestore:"还原笔",brushClear:"清除涂抹",brushSize:"笔粗",
+bgLimit:"限制：这是按背景颜色的简单去背，不是 AI 去背。背景花、头发边、衫同背景同色时会出错边；证件相最好用 plain 白墙重影，换色后要放大检查边缘，不要修饰到不似本人。",brightness:"亮度",contrastAdj:"对比",
+digitalTitle:"网上申请数码版",dlDigitalJpg:"下载数码版 JPG",dlDigitalPng:"下载数码版 PNG",printTitle:"冲印版（单张＋4R 排版）",dlPrintJpg:"下载单张冲印 JPG",dlPrintPng:"下载单张冲印 PNG",sheetCount:"4R 张数",cutLines:"裁切线",dlSheetJpg:"下载 4R 排版 JPG",dlSheetPng:"下载 4R 排版 PNG",
+printNote:"冲印提示：4R 即 4×6 寸（约 102×152mm），排版图 1200×1800px（300dpi）。冲印时选「实际大小／不要缩放至填满」，否则尺寸会不准。",batchTitle:"批量尺寸（进阶）",batchDl:"逐个下载所选尺寸数码版 JPG",batchNote:"浏览器可能会问准许下载多个档案；每个尺寸用同一张相重新裁切。",
+specTableTitle:"规格来源表（查证日期 2026-12-19）",sourceNote:"官方要求可能更改，申请前请到入境事务处／香港中旅社证件服务／所属学校或机构再确认。学生相、履历相无统一官方规格，下表是香港常见尺寸，以学校／雇主要求为准。",footer:"港证快相 v1.0.1 · 本机处理 · 离线可用（单档）",
+bgNone:"不换背景（保留原背景）",bgWhite:"白底",bgBlue:"蓝底",bgGrey:"灰底",needPhoto:"请先选相或影相。",photoLoaded:"相片已载入（只在本机）。原图",camFail:"开不到镜头（可能未准许权限或装置不支援），请改用选相片。",cleared:"已清除相片同设定。",downloaded:"已下载",customName:"自订规格",tplSaved:"范本已储存（只存设定）。",tplNone:"未有范本",outputInfo:"输出资料",printPxT:"冲印单张",digitalPxT:"数码版",sheetT:"4R 排版最多",perSheet:"张／版",fileCheck:"档案检查",tooSmall:"原图可能不够像素，放大會矇，建議用更高像素原图。",brushOn:"涂抹模式：在预览图上拖动。",thUse:"用途",thPrint:"纸本",thHead:"头高",thDigital:"数码版",thSource:"来源"},
+en:{title:"HK ID Photo Snap",tagline:"Hong Kong ID photos made on your own device — no photo upload.",lang:"Language",advMode:"Advanced mode",genMode:"Simple mode",fontSize:"Font",fontS:"Small",fontM:"Medium",fontL:"Large",contrast:"High contrast",reduceMotion:"Reduce motion",audience:"User",audAdult:"Adult",audSenior:"Senior",audSen:"SEN focus",audChild:"Child (with parent)",
+privacy:"Privacy: your photo is processed only in this browser on your device. Nothing is uploaded or stored. Closing the tab removes it, or use Clear all.",clearAll:"Clear all",noGuarantee:"This tool crops to published specifications and does not guarantee acceptance by any authority. Final approval rests with the department/institution — re-check official requirements before applying.",
+step1:"Choose purpose",step1hint:"Tap a large card. Sizes and pixels show sources, checked 2026-12-19.",customSpec:"Custom size (advanced)",widthMm:"Width mm",heightMm:"Height mm",applyCustom:"Apply custom",tplNamePh:"Template name (e.g. school photo)",tplSave:"Save template",tplLoad:"Apply template",tplDel:"Delete template",tplNote:"History templates store only size/settings locally, never photos.",
+step2:"Take / choose photo",step2hint:"Face the camera, no hat, hair clear of brows and eyes, plain white wall if possible, even light with no shadows.",dropText:"Drag a photo here, or tap below to choose",pickPhoto:"Choose photo",useCamera:"Use camera",snap:"Take this shot",stopCam:"Stop camera",checklist:"Before-you-submit checklist",
+chk1:"Full frontal face, clear features, natural expression, eyes open looking at camera",chk2:"Hair clear of eyes and eyebrows; glasses glare-free, frames not covering eyes",chk3:"No head covering (except religious/medical — check official guidance)",chk4:"Plain background, no shadows or other people; avoid white tops on white",chk5:"Crown-to-chin within the guide lines, with suitable headroom",
+dragHint:"Drag the photo to reposition; use sliders to zoom and rotate. Orange lines = crown/chin guides, dashed circle = head reference.",zoom:"Zoom",rotate:"Rotate (deg)",rotL:"↺ Rotate 90°",rotR:"↻ Rotate 90°",resetCrop:"Reset crop",showGuides:"Show guides",
+step3:"Adjust & download",step3hint:"Keep the online digital version and the print version separate: pixel and file requirements differ.",bgTitle:"Background colour (simple removal)",tolerance:"Tolerance (higher removes more)",brushErase:"🖌 Paint out background",brushRestore:"Restore brush",brushClear:"Clear painting",brushSize:"Brush size",
+bgLimit:"Limit: this is simple colour-based background removal, not AI matting. Busy backgrounds, hair edges and same-colour clothing can produce bad edges. Best retake against a plain white wall, zoom in to check edges, and do not retouch yourself unrecognisable.",brightness:"Brightness",contrastAdj:"Contrast",
+digitalTitle:"Online application (digital)",dlDigitalJpg:"Download digital JPG",dlDigitalPng:"Download digital PNG",printTitle:"Print (single + 4R sheet)",dlPrintJpg:"Download print JPG",dlPrintPng:"Download print PNG",sheetCount:"Photos per 4R",cutLines:"Cut lines",dlSheetJpg:"Download 4R sheet JPG",dlSheetPng:"Download 4R sheet PNG",
+printNote:"Print tip: 4R is 4×6in (~102×152mm); sheet is 1200×1800px at 300dpi. Print at actual size / do not fit-to-page, or sizes will be wrong.",batchTitle:"Batch sizes (advanced)",batchDl:"Download selected sizes (digital JPG each)",batchNote:"Your browser may ask permission for multiple downloads; each size is re-cropped from the same photo.",
+specTableTitle:"Specification sources (checked 2026-12-19)",sourceNote:"Official requirements can change — confirm with the Immigration Department / CTSHK / your school or employer before applying. Student/résumé photos have no single official spec; sizes below are common Hong Kong sizes.",footer:"HK ID Photo Snap v1.0.1 · On-device · Works offline (single file)",
+bgNone:"Keep original background",bgWhite:"White background",bgBlue:"Blue background",bgGrey:"Grey background",needPhoto:"Please choose or take a photo first.",photoLoaded:"Photo loaded (on-device only). Original",camFail:"Camera unavailable (permission or device). Please choose a photo instead.",cleared:"Photo and settings cleared.",downloaded:"Downloaded",customName:"Custom size",tplSaved:"Template saved (settings only).",tplNone:"No templates yet",outputInfo:"Output",printPxT:"Print single",digitalPxT:"Digital",sheetT:"4R sheet up to",perSheet:"per sheet",fileCheck:"File check",tooSmall:"Original may lack pixels and look soft enlarged; use a higher-resolution original.",brushOn:"Paint mode: drag on the preview.",thUse:"Use",thPrint:"Print",thHead:"Head",thDigital:"Digital",thSource:"Source"}
+};
+if(typeof module!=="undefined"&&module.exports){module.exports={SPECS,mmToPx,printPx,digitalPx,layout4R,cropTransform,headGuide,colorDist,I18N};}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let lang=localStorage.getItem("hkid-lang")||"zh-Hant";
+let spec=SPECS[0],img=null,imgName="",zoom=1,offX=0,offY=0,rotFine=0,rot90=0,bg="none",brushMode=null,stream=null;
+const mask=document.createElement("canvas"); /* manual erase mask at print px */
+const t=k=>(I18N[lang]&&I18N[lang][k])||I18N["zh-Hant"][k]||k;
+function hexRgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+function renderTo(canvas,W,H,sp){
+  sp=sp||spec;canvas.width=W;canvas.height=H;const ctx=canvas.getContext("2d");
+  ctx.fillStyle=bg==="none"?"#ffffff":bg;ctx.fillRect(0,0,W,H);
+  if(!img)return ctx;
+  const tr=cropTransform(img.width,img.height,W,H,zoom,offX,offY,rotFine+rot90);
+  ctx.save();ctx.translate(tr.cx,tr.cy);ctx.rotate(tr.rot);
+  ctx.filter=`brightness(${$("brightness").value}%) contrast(${$("contrast").value}%)`;
+  ctx.drawImage(img,-tr.dw/2,-tr.dh/2,tr.dw,tr.dh);ctx.restore();ctx.filter="none";
+  if(bg!=="none"){
+    const id=ctx.getImageData(0,0,W,H),d=id.data;
+    const corners=[[2,2],[W-3,2],[2,H-3],[W-3,H-3]].map(([x,y])=>{const i=(y*W+x)*4;return[d[i],d[i+1],d[i+2]];});
+    const tol=+$("tolerance").value,feather=28,target=hexRgb(bg);
+    for(let i=0;i<d.length;i+=4){
+      const px=[d[i],d[i+1],d[i+2]];
+      const dist=Math.min(...corners.map(c=>colorDist(px,c)));
+      if(dist<tol){d[i]=target[0];d[i+1]=target[1];d[i+2]=target[2];}
+      else if(dist<tol+feather){const a=(dist-tol)/feather;
+        d[i]=target[0]*(1-a)+d[i]*a;d[i+1]=target[1]*(1-a)+d[i+1]*a;d[i+2]=target[2]*(1-a)+d[i+2]*a;}
+    }
+    ctx.putImageData(id,0,0);
+  }
+  if(mask.width&&bg!=="none"){ /* manual paint-out */
+    const tmp=document.createElement("canvas");tmp.width=W;tmp.height=H;
+    const tc=tmp.getContext("2d");tc.fillStyle=bg;tc.fillRect(0,0,W,H);
+    tc.globalCompositeOperation="destination-in";tc.drawImage(mask,0,0,W,H);
+    ctx.drawImage(tmp,0,0);
+  }
+  return ctx;
+}
+function drawPreview(){
+  const p=printPx(spec);const cv=$("preview");renderTo(cv,p.w,p.h);
+  const ctx=cv.getContext("2d");
+  if(!img){ctx.fillStyle="#8aa39d";ctx.font=`${Math.round(p.w/9)}px sans-serif`;ctx.textAlign="center";
+    ctx.fillText("👤",p.w/2,p.h/2);}
+  if($("guides").checked){
+    const g=headGuide(spec);ctx.strokeStyle="#e87c2a";ctx.lineWidth=Math.max(2,p.w/160);
+    [g.top,g.chin].forEach(f=>{ctx.beginPath();ctx.moveTo(0,f*p.h);ctx.lineTo(p.w,f*p.h);ctx.stroke();});
+    ctx.setLineDash([8,6]);ctx.beginPath();
+    ctx.ellipse(p.w/2,(g.top+g.chin)/2*p.h,p.w*0.30,(g.chin-g.top)/2*p.h,0,0,Math.PI*2);ctx.stroke();
+    ctx.setLineDash([]);ctx.strokeStyle="rgba(11,110,99,.55)";ctx.beginPath();
+    ctx.moveTo(p.w/2,0);ctx.lineTo(p.w/2,p.h);ctx.stroke();
+  }
+  updateInfo();
+}
+function updateInfo(){
+  const p=printPx(spec),d=digitalPx(spec),lay=layout4R(spec,999);
+  let warn="";
+  if(img&&(img.width<d.w*0.8||img.height<d.h*0.8))warn=`<br>⚠️ ${t("tooSmall")}`;
+  $("outputInfo").innerHTML=`<b>${t("outputInfo")}</b> · ${spec.name[lang]||spec.name["zh-Hant"]}<br>`+
+   `${t("printPxT")}: ${spec.wMm}×${spec.hMm}mm = ${p.w}×${p.h}px @${spec.dpi||300}dpi<br>`+
+   `${t("digitalPxT")}: ${d.w}×${d.h}px${spec.digital?` · ${spec.digital.fmt}${spec.digital.maxKB?` · ≤${spec.digital.maxKB>=1024?(spec.digital.maxKB/1024)+"MB":spec.digital.maxKB+"KB"}`:""}${spec.digital.minKB?` · ≥${spec.digital.minKB}KB`:""}`:""}<br>`+
+   `${t("sheetT")} ${lay.max} ${t("perSheet")} (${lay.cols}×${lay.rows})${warn}`;
+  const sel=$("sheetCount");const cur=sel.value;
+  sel.innerHTML="";for(let i=1;i<=lay.max;i++){const o=document.createElement("option");o.value=i;o.textContent=i;sel.appendChild(o);}
+  sel.value=(cur&&+cur<=lay.max)?cur:lay.max;
+}
+function buildSpecCards(){
+  const box=$("specCards");box.innerHTML="";
+  SPECS.forEach(sp=>{const b=document.createElement("button");b.className="spec";
+    b.setAttribute("aria-pressed",sp===spec?"true":"false");
+    b.innerHTML=`<b>${sp.name[lang]}</b><span>${sp.sub[lang]}</span>`;
+    b.onclick=()=>{spec=sp;resetMask();buildSpecCards();showDetail();drawPreview();};
+    box.appendChild(b);});
+  const bl=$("batchList");bl.innerHTML="";
+  SPECS.forEach(sp=>{const l=document.createElement("label");
+    l.innerHTML=`<input type="checkbox" class="batchChk" value="${sp.id}" ${sp===spec?"checked":""}> ${sp.name[lang]}`;
+    bl.appendChild(l);});
+}
+function showDetail(){$("specDetail").textContent=spec.detail[lang]||spec.detail["zh-Hant"];}
+function buildTable(){
+  const src={passport:"ImmD 入境事務處",idcard:"ImmD 入境事務處",home:"CTSHK 香港中旅社",student:"常見尺寸 common",resume:"常見尺寸 common"};
+  let h=`<tr><th>${t("thUse")}</th><th>${t("thPrint")}</th><th>${t("thHead")}</th><th>${t("thDigital")}</th><th>${t("thSource")}</th></tr>`;
+  SPECS.forEach(sp=>{const p=printPx(sp),d=digitalPx(sp);
+    h+=`<tr><td>${sp.name[lang]}</td><td>${sp.wMm}×${sp.hMm}mm<br>${p.w}×${p.h}px @300dpi</td><td>${sp.headMin}–${sp.headMax}mm</td><td>${d.w}×${d.h}px${sp.digital?" "+sp.digital.fmt:""}</td><td>${src[sp.id]}<br>2026-12-19</td></tr>`;});
+  $("specTable").innerHTML=h;
+}
+function applyLang(){
+  document.documentElement.lang=lang;$("langSel").value=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
+  $("modeBtn").textContent=document.body.classList.contains("advanced")?t("genMode"):t("advMode");
+  buildSpecCards();showDetail();buildTable();updateBgLabel();drawPreview();refreshTpl();
+}
+function updateBgLabel(){
+  $("bgLabel").textContent=bg==="none"?t("bgNone"):bg==="#ffffff"?t("bgWhite"):bg==="#438edb"?t("bgBlue"):t("bgGrey");
+}
+function resetMask(){const p=printPx(spec);mask.width=p.w;mask.height=p.h;
+  mask.getContext("2d").clearRect(0,0,p.w,p.h);}
+async function loadFile(file){
+  if(!file)return;
+  try{img=await createImageBitmap(file,{imageOrientation:"from-image"});}
+  catch(e){img=await new Promise((res,rej)=>{const i=new Image();
+    i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file);});}
+  imgName=file.name||"photo";zoom=1;offX=0;offY=0;rotFine=0;rot90=0;
+  $("zoom").value=100;$("rotate").value=0;syncOutputs();resetMask();
+  $("photoStatus").textContent=`${t("photoLoaded")} ${img.width}×${img.height}px`;
+  drawPreview();
+}
+function syncOutputs(){
+  $("zoomOut").textContent=$("zoom").value+"%";$("rotOut").textContent=$("rotate").value+"°";
+  $("tolOut").textContent=$("tolerance").value;$("briOut").textContent=$("brightness").value+"%";
+  $("conOut").textContent=$("contrast").value+"%";$("brushOut").textContent=$("brushSize").value;
+}
+function canvasBlob(cv,type,q){return new Promise(r=>cv.toBlob(r,type,q));}
+async function downloadCanvas(cv,name,type,sp){
+  type=type||"image/jpeg";
+  let q=0.92,blob=await canvasBlob(cv,type,q);
+  if(type==="image/jpeg"&&sp&&sp.digital){
+    const maxB=sp.digital.maxKB?sp.digital.maxKB*1024:Infinity;
+    const minB=sp.digital.minKB?sp.digital.minKB*1024:0;
+    while(blob.size>maxB&&q>0.35){q-=0.08;blob=await canvasBlob(cv,type,q);}
+    while(blob.size<minB&&q<0.99){q+=0.03;blob=await canvasBlob(cv,type,q);}
+    if(blob.size<minB){ /* pad with standard JPEG COM segments to reach spec minimum */
+      const buf=new Uint8Array(await blob.arrayBuffer());
+      let need=minB+1024-buf.length;const parts=[buf.slice(0,2)];
+      while(need>0){const seg=Math.min(need,65533);const c=new Uint8Array(seg);
+        c[0]=0xFF;c[1]=0xFE;c[2]=(seg-2)>>8;c[3]=(seg-2)&0xFF;
+        for(let i=4;i<seg;i++)c[i]=0x20;parts.push(c);need-=seg;}
+      parts.push(buf.slice(2));blob=new Blob(parts,{type:"image/jpeg"});}
+  }
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  $("dlStatus").textContent=`${t("downloaded")}: ${name} (${Math.round(blob.size/1024)} KB, ${cv.width}×${cv.height}px)`;
+  return blob;
+}
+function needImg(){if(!img){$("dlStatus").innerHTML=`<span class="err">${t("needPhoto")}</span>`;return false;}return true;}
+function makeCanvas(w,h,sp){const cv=document.createElement("canvas");renderTo(cv,w,h,sp);return cv;}
+async function dlDigital(ext,sp){
+  if(!needImg())return;sp=sp||spec;const d=digitalPx(sp);
+  const cv=makeCanvas(d.w,d.h,sp);
+  await downloadCanvas(cv,`idphoto-${sp.id}-digital-${d.w}x${d.h}.${ext}`,ext==="png"?"image/png":"image/jpeg",sp);
+}
+async function dlPrint(ext){
+  if(!needImg())return;const p=printPx(spec);const cv=makeCanvas(p.w,p.h);
+  await downloadCanvas(cv,`idphoto-${spec.id}-print-${spec.wMm}x${spec.hMm}mm.${ext}`,ext==="png"?"image/png":"image/jpeg",null);
+}
+async function dlSheet(ext){
+  if(!needImg())return;const lay=layout4R(spec,+$("sheetCount").value);
+  const cv=document.createElement("canvas");cv.width=lay.sheetW;cv.height=lay.sheetH;
+  const ctx=cv.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,lay.sheetW,lay.sheetH);
+  const one=makeCanvas(lay.pw,lay.ph);
+  lay.cells.forEach(c=>{ctx.drawImage(one,c.x,c.y);
+    if($("cutLines").checked){ctx.strokeStyle="#999";ctx.lineWidth=2;ctx.strokeRect(c.x,c.y,c.w,c.h);}});
+  await downloadCanvas(cv,`idphoto-${spec.id}-4R-x${lay.cells.length}.${ext}`,ext==="png"?"image/png":"image/jpeg",null);
+}
+/* templates (settings only) */
+function getTpls(){try{return JSON.parse(localStorage.getItem("hkid-tpls")||"[]");}catch(e){return[];}}
+function refreshTpl(){const sel=$("tplSel");const tpls=getTpls();sel.innerHTML="";
+  if(!tpls.length){const o=document.createElement("option");o.textContent=t("tplNone");o.value="";sel.appendChild(o);return;}
+  tpls.forEach((tp,i)=>{const o=document.createElement("option");o.value=i;o.textContent=tp.name;sel.appendChild(o);});}
+/* events */
+$("langSel").onchange=e=>{lang=e.target.value;localStorage.setItem("hkid-lang",lang);applyLang();};
+$("modeBtn").onclick=()=>{const on=document.body.classList.toggle("advanced");
+  $("modeBtn").setAttribute("aria-pressed",on);$("modeBtn").textContent=on?t("genMode"):t("advMode");};
+$("fontSel").onchange=e=>{document.body.classList.remove("font-s","font-l");
+  if(e.target.value!=="m")document.body.classList.add("font-"+e.target.value);};
+$("contrastBtn").onclick=e=>{const on=document.body.classList.toggle("contrast");e.target.setAttribute("aria-pressed",on);};
+$("motionBtn").onclick=e=>{const on=document.body.classList.toggle("reduce-motion");e.target.setAttribute("aria-pressed",on);};
+$("audSel").onchange=e=>{document.body.classList.remove("senior","sen");
+  if(e.target.value==="senior")document.body.classList.add("senior");
+  if(e.target.value==="sen"){document.body.classList.add("sen");document.body.classList.add("reduce-motion");}
+  if(e.target.value==="child")alert(lang==="en"?"Children: please use with a parent or teacher.":lang==="zh-Hans"?"小朋友请在家或老师陪同下使用。":"小朋友請喺家長或老師陪同下使用。");};
+$("clearBtn").onclick=()=>{img=null;imgName="";zoom=1;offX=0;offY=0;rotFine=0;rot90=0;bg="none";
+  document.querySelectorAll(".sw").forEach(s=>s.setAttribute("aria-pressed",s.dataset.bg==="none"));
+  $("fileInput").value="";$("photoStatus").textContent=t("cleared");$("dlStatus").textContent="";
+  stopCam();resetMask();updateBgLabel();drawPreview();};
+$("pickBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=e=>loadFile(e.target.files[0]);
+const dz=$("dropZone");
+dz.onclick=e=>{if(e.target.id==="dropZone")$("fileInput").click();};
+dz.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("fileInput").click();}};
+["dragover","dragenter"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("over");}));
+dz.addEventListener("drop",e=>loadFile(e.dataTransfer.files[0]));
+function stopCam(){if(stream){stream.getTracks().forEach(tr=>tr.stop());stream=null;}
+  $("camVideo").style.display="none";$("snapBtn").hidden=true;$("camStopBtn").hidden=true;}
+$("camBtn").onclick=async()=>{
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});
+    const v=$("camVideo");v.srcObject=stream;v.style.display="block";await v.play();
+    $("snapBtn").hidden=false;$("camStopBtn").hidden=false;}
+  catch(e){$("photoStatus").innerHTML=`<span class="err">${t("camFail")}</span>`;}};
+$("camStopBtn").onclick=stopCam;
+$("snapBtn").onclick=async()=>{const v=$("camVideo");const cv=document.createElement("canvas");
+  cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext("2d").drawImage(v,0,0);
+  const blob=await canvasBlob(cv,"image/jpeg",0.95);stopCam();
+  loadFile(new File([blob],"camera.jpg",{type:"image/jpeg"}));};
+$("zoom").oninput=e=>{zoom=e.target.value/100;syncOutputs();drawPreview();};
+$("rotate").oninput=e=>{rotFine=+e.target.value;syncOutputs();drawPreview();};
+$("rotL").onclick=()=>{rot90-=90;drawPreview();};
+$("rotR").onclick=()=>{rot90+=90;drawPreview();};
+$("resetCrop").onclick=()=>{zoom=1;offX=0;offY=0;rotFine=0;rot90=0;$("zoom").value=100;$("rotate").value=0;syncOutputs();drawPreview();};
+$("guides").onchange=drawPreview;
+["tolerance","brightness","contrast"].forEach(id=>$(id).oninput=()=>{syncOutputs();drawPreview();});
+$("brushSize").oninput=syncOutputs;
+document.querySelectorAll(".sw").forEach(s=>s.onclick=()=>{
+  bg=s.dataset.bg;document.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-pressed",x===s));
+  updateBgLabel();drawPreview();});
+function setBrush(mode){brushMode=brushMode===mode?null:mode;
+  $("brushErase").setAttribute("aria-pressed",brushMode==="erase");
+  $("brushRestore").setAttribute("aria-pressed",brushMode==="restore");
+  if(brushMode)$("dlStatus").textContent=t("brushOn");}
+$("brushErase").onclick=()=>{if(bg==="none"){bg="#ffffff";
+  document.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-pressed",x.dataset.bg==="#ffffff"));updateBgLabel();}
+  setBrush("erase");drawPreview();};
+$("brushRestore").onclick=()=>setBrush("restore");
+$("brushClear").onclick=()=>{resetMask();drawPreview();};
+/* drag pan / brush on preview */
+(function(){const cv=$("preview");let drag=null;
+  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);
+    drag={x:e.clientX,y:e.clientY};paint(e);});
+  cv.addEventListener("pointermove",e=>{if(!drag)return;
+    if(brushMode){paint(e);return;}
+    const r=cv.getBoundingClientRect();
+    offX+=(e.clientX-drag.x)/r.width;offY+=(e.clientY-drag.y)/r.height;
+    drag={x:e.clientX,y:e.clientY};drawPreview();});
+  cv.addEventListener("pointerup",()=>drag=null);
+  function paint(e){if(!brushMode||!img)return;const r=cv.getBoundingClientRect();
+    const p=printPx(spec);if(mask.width!==p.w)resetMask();
+    const x=(e.clientX-r.left)/r.width*p.w,y=(e.clientY-r.top)/r.height*p.h;
+    const ctx=mask.getContext("2d");
+    ctx.globalCompositeOperation=brushMode==="erase"?"source-over":"destination-out";
+    ctx.fillStyle="#000";ctx.beginPath();
+    ctx.arc(x,y,+$("brushSize").value/2*(p.w/472),0,Math.PI*2);ctx.fill();
+    drawPreview();}
+})();
+$("dlDigitalJpg").onclick=()=>dlDigital("jpg");
+$("dlDigitalPng").onclick=()=>dlDigital("png");
+$("dlPrintJpg").onclick=()=>dlPrint("jpg");
+$("dlPrintPng").onclick=()=>dlPrint("png");
+$("dlSheetJpg").onclick=()=>dlSheet("jpg");
+$("dlSheetPng").onclick=()=>dlSheet("png");
+$("batchDl").onclick=async()=>{if(!needImg())return;
+  const ids=[...document.querySelectorAll(".batchChk:checked")].map(c=>c.value);
+  for(const id of ids){await dlDigital("jpg",SPECS.find(s=>s.id===id));
+    await new Promise(r=>setTimeout(r,450));}};
+$("custApply").onclick=()=>{const w=+$("custW").value,h=+$("custH").value,dpi=+$("custDpi").value||300;
+  if(!(w>=10&&h>=10))return;
+  spec={id:"custom",wMm:w,hMm:h,dpi,headMin:Math.round(h*0.58),headMax:Math.round(h*0.72),bg:"#ffffff",digital:null,
+    name:{"zh-Hant":t("customName"),"zh-Hans":t("customName"),en:t("customName")},
+    sub:{"zh-Hant":`${w}×${h}mm @${dpi}dpi`,"zh-Hans":`${w}×${h}mm @${dpi}dpi`,en:`${w}×${h}mm @${dpi}dpi`},
+    detail:{"zh-Hant":`自訂 ${w}×${h}mm @${dpi}dpi，數碼版同沖印版同像素。請按機構要求核對。`,
+            "zh-Hans":`自订 ${w}×${h}mm @${dpi}dpi，数码版同冲印版同像素。请按机构要求核对。`,
+            en:`Custom ${w}×${h}mm @${dpi}dpi; digital and print share pixels. Verify against the institution's requirements.`}};
+  resetMask();buildSpecCards();showDetail();drawPreview();};
+$("tplSave").onclick=()=>{const name=$("tplName").value.trim()||`${spec.wMm}×${spec.hMm}mm`;
+  const tpls=getTpls();tpls.push({name,specId:spec.id,wMm:spec.wMm,hMm:spec.hMm,dpi:spec.dpi||300,bg,
+    brightness:$("brightness").value,contrast:$("contrast").value,tolerance:$("tolerance").value});
+  localStorage.setItem("hkid-tpls",JSON.stringify(tpls.slice(-30)));
+  $("dlStatus").textContent=t("tplSaved");refreshTpl();};
+$("tplLoad").onclick=()=>{const tp=getTpls()[+$("tplSel").value];if(!tp)return;
+  const found=SPECS.find(s=>s.id===tp.specId);
+  if(found&&found.wMm===tp.wMm&&found.hMm===tp.hMm)spec=found;
+  else{$("custW").value=tp.wMm;$("custH").value=tp.hMm;$("custDpi").value=tp.dpi||300;$("custApply").click();}
+  bg=tp.bg||"none";$("brightness").value=tp.brightness||100;$("contrast").value=tp.contrast||100;
+  $("tolerance").value=tp.tolerance||42;
+  document.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-pressed",x.dataset.bg===bg));
+  syncOutputs();resetMask();buildSpecCards();showDetail();updateBgLabel();drawPreview();};
+$("tplDel").onclick=()=>{const tpls=getTpls();if(!tpls.length)return;
+  tpls.splice(+$("tplSel").value,1);localStorage.setItem("hkid-tpls",JSON.stringify(tpls));refreshTpl();};
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("input,select,textarea"))return;
+  if(e.key==="+"||e.key==="="){$("zoom").value=Math.min(300,+$("zoom").value+10);$("zoom").dispatchEvent(new Event("input"));}
+  if(e.key==="-"){$("zoom").value=Math.max(40,+$("zoom").value-10);$("zoom").dispatchEvent(new Event("input"));}
+  if(e.key.startsWith("Arrow")){e.preventDefault();const s=0.01;
+    if(e.key==="ArrowLeft")offX-=s;if(e.key==="ArrowRight")offX+=s;
+    if(e.key==="ArrowUp")offY-=s;if(e.key==="ArrowDown")offY+=s;drawPreview();}});
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)
+  document.body.classList.add("reduce-motion");
+syncOutputs();applyLang();
+</script>
+</body>
+</html>
